@@ -1,0 +1,45 @@
+{
+  "name": "postyard-netlify-extension",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Netlify extension that stores a Postyard API key as a secret environment variable of a site",
+  "homepage": "https://postyard.dev",
+  "bugs": "https://github.com/postyard-mail/netlify-extension/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/postyard-mail/netlify-extension.git"
+  },
+  "license": "MIT",
+  "author": "Postyard",
+  "type": "module",
+  "main": "src/index.ts",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "netlify-extension build",
+    "dev": "netlify-extension dev",
+    "prepublishOnly": "node -e \"for (const f of process.argv.slice(1)) if (/<[A-Z_]+>/.test(fs.readFileSync(f, 'utf8'))) { console.error(f + ' still has a placeholder in angle brackets'); process.exit(1) }\" package.json README.md details.md extension.yaml",
+    "test": "node --test src/server/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@netlify/sdk": "5.0.5",
+    "@postyard-mail/sdk": "~0.1.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "zod": "3.25.76"
+  },
+  "devDependencies": {
+    "@netlify/netlify-plugin-netlify-extension": "1.2.3",
+    "@types/node": "24.10.1",
+    "@types/react": "18.3.31",
+    "@types/react-dom": "18.3.7",
+    "@vitejs/plugin-react": "4.7.0",
+    "autoprefixer": "10.6.2",
+    "postcss": "8.5.33",
+    "tailwindcss": "3.4.19",
+    "typescript": "5.9.3",
+    "vite": "6.4.6"
+  }
+}

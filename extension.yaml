@@ -1,0 +1,7 @@
+config:
+  # Netlify puts an id in front of it when the extension is created: copy the final slug back here.
+  slug: postyard
+  name: Postyard
+  ui:
+    surfaces:
+      - extension-top-level-site-configuration
